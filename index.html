@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Michoacana y Tú · Menú · Bellingham, WA</title>
+<meta name="description" content="Menú de La Michoacana y Tú, paletería en Cordata Place, Bellingham, WA. Paletas, helados, fresas, aguas frescas, mangonadas y antojitos.">
+<meta name="theme-color" content="#188375">
+<link rel="icon" href="assets/img/logo.png">
+<style>
+@font-face{font-family:"Fira XC";src:url(assets/fonts/FiraSansExtraCondensed-Black.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"Fira XC";src:url(assets/fonts/FiraSansExtraCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(assets/fonts/BarlowSemiCondensed-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(assets/fonts/BarlowSemiCondensed-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow SC";src:url(assets/fonts/BarlowSemiCondensed-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--accent:#FDF3E9;--crema:#FDF3E9;--tinta:#220B06;--rosa:#DC1352;--teal:#188375}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--crema);color:#fff;font-family:"Barlow SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.app{position:fixed;inset:0;height:100dvh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bg,.bg-next{position:absolute;inset:0;background:var(--crema)}
+.bg-next{clip-path:inset(0 0 0 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 35%,rgba(255,255,255,.16),transparent 70%)}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;height:calc(64px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:48px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.navlinks{display:none;gap:22px;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.navlinks button{opacity:.82}.navlinks button:hover,.navlinks button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.pill{background:#fff;color:var(--tinta);font-weight:700;font-size:15px;letter-spacing:.06em;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.15);text-transform:uppercase}
+
+/* hero layout (mobile first) */
+.hero{position:absolute;inset:0;display:grid;grid-template-rows:calc(64px + env(safe-area-inset-top)) minmax(250px,1.35fr) auto auto calc(92px + env(safe-area-inset-bottom));grid-template-areas:"h" "scene" "copy" "panel" "nav";grid-template-columns:minmax(0,1fr);z-index:5}
+.scene{grid-area:scene;position:relative;overflow:visible}
+.word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:6%;z-index:0;font-family:"Fira XC";font-weight:900;font-size:min(30vw,190px);line-height:.8;color:rgba(255,255,255,.14);white-space:nowrap;pointer-events:none;letter-spacing:-.01em}
+.prod{position:absolute;inset:0 2%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.prod .glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 65%)}
+.prod img{position:relative;max-height:100%;max-width:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.32)) drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.prod .cap{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:8px;letter-spacing:.03em}
+.ings{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ing{position:absolute;width:var(--s);filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));will-change:transform}
+.copy{grid-area:copy;padding:6px 20px 0}
+.num{font-weight:700;font-size:14px;letter-spacing:.12em;opacity:.85;text-transform:uppercase}
+.name{font-family:"Fira XC";font-weight:900;font-size:clamp(38px,10.5vw,60px);line-height:.95;margin-top:2px}
+.en{font-weight:600;font-size:17px;opacity:.88;margin-top:2px}
+.desc{font-size:16px;line-height:1.3;margin-top:6px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{background:rgba(0,0,0,.22);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px}
+.priceRow{display:flex;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap}
+.price{font-family:"Fira XC";font-weight:900;font-size:clamp(46px,13vw,76px);line-height:1}
+.plabel{font-weight:700;font-size:16px;opacity:.95}
+.note{font-size:14px;opacity:.9;margin-top:2px}
+.panel{grid-area:panel;padding:8px 0 0}
+.ptitle{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:0 20px 6px;opacity:.9}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 6px;scrollbar-width:none;touch-action:pan-x}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;white-space:nowrap;background:rgba(0,0,0,.12)}
+.chip[aria-pressed=true]{background:#fff;color:var(--tinta);border-color:#fff}
+.chip.info{cursor:default;border-style:dashed}
+.visit{display:none}
+.navbar{grid-area:nav;background:linear-gradient(to bottom,transparent,var(--accent) 30%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:env(safe-area-inset-bottom)}
+.thumbs{display:flex;align-items:center;gap:8px}
+.thumb{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.7);overflow:hidden;display:grid;place-items:center;transition:transform .3s}
+.thumb img{width:84%;height:84%;object-fit:contain}
+.thumb[aria-current=true]{transform:scale(1.18);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.thumb.pin{background:#FDF3E9;color:#220B06;font-weight:700;font-size:16px}
+.arrow{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:20px;font-weight:700;display:grid;place-items:center}
+.arrow.side{position:absolute;z-index:16;left:8px;top:calc(64px + env(safe-area-inset-top) + 18vh);transform:translateY(-50%)}
+.arrow.side.r{left:auto;right:8px}
+.cue{font-size:12px;font-weight:700;letter-spacing:.14em;opacity:.85;text-transform:uppercase}
+
+/* intro / close cards */
+.card{position:absolute;inset:0;z-index:6;color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(72px + env(safe-area-inset-top)) 22px calc(96px + env(safe-area-inset-bottom));visibility:hidden}
+.intro .logo{width:min(78vw,430px);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.intro .sub{font-weight:600;font-size:20px;margin-top:10px}
+.intro .addr{font-size:16px;opacity:.75;margin-top:4px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:17px;padding:13px 24px;border-radius:999px;margin-top:20px;text-decoration:none;box-shadow:0 6px 16px rgba(24,131,117,.3)}
+.intro .ig{color:var(--rosa);font-weight:700;margin-top:14px;text-decoration:none;font-size:17px}
+.close{justify-content:flex-start;overflow-y:auto;touch-action:pan-y}
+.close .logo{width:84px;margin-top:0}
+.close{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.close h2{font-family:"Fira XC";font-weight:900;font-size:34px;line-height:1;margin-top:6px}
+.close .sub{font-weight:600;opacity:.8}
+.box{background:#fff;border-radius:20px;padding:12px 18px;margin-top:10px;width:min(100%,460px);box-shadow:0 4px 18px rgba(34,11,6,.07)}
+.box .k{font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.box .a1{font-weight:700;font-size:18px;margin-top:4px}
+.box .a2{font-size:16px}
+.box .btn{margin-top:10px;padding:10px 20px;font-size:15px}
+.hours{width:100%;border-collapse:collapse;margin-top:6px}
+.hours td{padding:6px 0;text-align:left;font-size:16px}
+.hours td small{display:block;opacity:.6;font-size:13px}
+.hours td:last-child{text-align:right;font-family:"Fira XC";font-weight:700;font-size:20px;color:var(--teal)}
+.hours tr.today td{color:var(--rosa)}
+.hours tr.today td:last-child{color:var(--rosa)}
+.box .igl{font-family:"Fira XC";font-weight:900;font-size:26px;color:var(--rosa);text-decoration:none}
+.fine{font-size:13px;opacity:.7;margin-top:10px;max-width:460px}
+
+/* desktop */
+@media (min-width:960px){
+ header{padding:14px 40px;height:80px}
+ .brand img{height:58px}
+ .navlinks{display:flex}
+ .hero{grid-template-rows:80px 1fr 110px;grid-template-columns:minmax(320px,1fr) minmax(380px,1.25fr) minmax(280px,.9fr);grid-template-areas:"h h h" "copy scene panel" "foot foot nav";column-gap:24px}
+ .copy{align-self:center;padding:0 0 0 56px}
+ .name{font-size:clamp(54px,5.2vw,84px)}
+ .desc{font-size:18px}
+ .price{font-size:clamp(64px,6vw,96px)}
+ .word{font-size:min(19vw,300px)}
+ .scene{margin:10px 0}
+ .panel{align-self:center;padding:22px 0;margin-right:48px;background:rgba(0,0,0,.16);border-radius:24px}
+ .ptitle{padding:0 22px 10px}
+ .chips{flex-wrap:wrap;overflow:visible;padding:0 22px}
+ .visit{display:block;margin:14px 22px 0;background:#fff;color:var(--tinta);text-align:center;font-weight:700;padding:12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+ .navbar{flex-direction:column;align-items:flex-end;padding-right:48px}
+ .thumb{width:54px;height:54px}
+ .arrow.side{top:50%;width:48px;height:48px;font-size:24px}
+ .card{padding-top:96px}
+ .close{display:grid;grid-template-columns:repeat(2,minmax(300px,440px));justify-content:center;align-content:center;column-gap:24px;text-align:left}
+ .close .head{grid-column:1/-1;text-align:center}
+ .close .box{width:100%}
+}
+@media (max-width:959px){
+ .tags{display:none}
+ .prod{inset:0 1%}
+ .copy{padding-top:2px}
+ .name{font-size:clamp(34px,9.2vw,52px)}
+ .price{font-size:clamp(40px,11vw,68px)}
+}
+@media (max-height:700px) and (max-width:959px){
+ .desc{font-size:15px}.en{display:none}
+}
+
+.flavbtn{display:inline-block;margin:8px 20px 0;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.16)}
+.flavbtn[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(34,11,6,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet[hidden]{display:none}
+.sheet-inner{background:var(--crema);color:var(--tinta);width:min(100%,560px);max-height:82dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 22px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sheet h3{font-family:"Fira XC";font-weight:900;font-size:28px;line-height:1.1}
+.sheet-close{font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--teal);color:#fff;flex:0 0 auto}
+.sheet ul{columns:2;gap:18px;list-style:none;margin-top:14px}
+.sheet li{padding:7px 0;border-bottom:1px solid rgba(34,11,6,.1);break-inside:avoid;font-weight:600;font-size:16px;line-height:1.25}
+@media (min-width:960px){
+ .sheet{align-items:center}
+ .sheet-inner{border-radius:24px;max-height:80vh}
+ .flavbtn{margin-left:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app" id="app" aria-roledescription="carousel" aria-label="Menú de La Michoacana y Tú">
+  <div class="bg" id="bg"></div><div class="bg-next" id="bgNext"></div><div class="grain"></div>
+
+  <header>
+    <button class="brand" data-go="0" aria-label="Inicio, La Michoacana y Tú"><img src="assets/img/logo.png" alt="La Michoacana y Tú, Paletería"></button>
+    <nav class="navlinks" id="navlinks" aria-label="Secciones"></nav>
+    <button class="pill" data-go="close">Visítanos</button>
+  </header>
+
+  <!-- intro -->
+  <section class="card intro" id="intro" aria-label="Bienvenida">
+    <img class="logo" src="assets/img/logo.png" alt="La Michoacana y Tú, Paletería">
+    <p class="sub">Paletería · Bellingham, WA</p>
+    <p class="addr">4151 Meridian St, Suites 106 &amp; 107 · Cordata Place · Bellingham, WA 98226</p>
+    <button class="btn" data-go="1">Ver el menú · See the menu →</button>
+    <a class="ig" href="https://www.instagram.com/lamichoacanaytu2026/" target="_blank" rel="noopener">@lamichoacanaytu2026</a>
+  </section>
+
+  <!-- hero -->
+  <section class="hero" id="hero" aria-live="polite">
+    <div class="scene">
+      <div class="word" id="word"></div>
+      <div class="ings" id="ings"></div>
+      <div class="prod" id="prod"><div class="glow"></div><img id="pimg" alt=""><span class="cap" id="pcap" hidden></span></div>
+    </div>
+    <div class="copy" id="copy">
+      <p class="num" id="num"></p>
+      <h1 class="name" id="name"></h1>
+      <p class="en" id="en"></p>
+      <p class="desc" id="desc"></p>
+      <div class="tags" id="tags"></div>
+      <div class="priceRow"><span class="price" id="price"></span><span class="plabel" id="plabel"></span></div>
+      <p class="note" id="note"></p>
+    </div>
+    <div class="panel" id="panel">
+      <p class="ptitle" id="ptitle"></p>
+      <div class="chips" id="chips"></div>
+      <p class="ptitle" id="ptitle2" style="margin-top:8px" hidden></p>
+      <div class="chips" id="chips2" hidden></div>
+      <button class="visit" data-go="close">Visítanos · Cómo llegar</button>
+      <button class="flavbtn" id="flavbtn" type="button" hidden></button>
+    </div>
+  </section>
+
+  <!-- close -->
+  <section class="card close" id="close" aria-label="Visítanos">
+    <div class="head">
+      <img class="logo" src="assets/img/logo.png" alt="La Michoacana y Tú, Paletería">
+      <h2>Visítanos</h2>
+      <p class="sub">La Michoacana y Tú · Paletería · Bellingham, WA</p>
+    </div>
+    <div class="box">
+      <p class="k">Cómo llegar · Directions</p>
+      <p class="a1">4151 Meridian St, Suites 106 &amp; 107</p>
+      <p class="a2">Cordata Place, Bellingham, WA 98226</p>
+      <a class="btn" id="mapslink" href="https://www.google.com/maps/search/?api=1&amp;query=4151%20Meridian%20St%2C%20Suites%20106%20%26%20107%2C%20Bellingham%2C%20WA%2098226" target="_blank" rel="noopener">Abrir en mapas · Open in Maps</a>
+    </div>
+    <div class="box">
+      <p class="k" style="color:var(--rosa)">Horario · Hours</p>
+      <table class="hours" id="hours">
+        <tr data-days="0,1,2,3,4"><td>Domingo a jueves<small>Sunday–Thursday</small></td><td>11 AM–9 PM</td></tr>
+        <tr data-days="5,6"><td>Viernes y sábado<small>Friday–Saturday</small></td><td>10 AM–10 PM</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <p class="k">Síguenos · Follow us</p>
+      <a class="igl" href="https://www.instagram.com/lamichoacanaytu2026/" target="_blank" rel="noopener">@lamichoacanaytu2026</a>
+    </div>
+    <div class="box">
+      <p class="k">Estudiantes · Students</p>
+      <p class="a1">10% de descuento</p>
+      <p class="a2">Para estudiantes de WCC, WWU y BTC con identificación vigente. / 10% off for WCC, WWU, and BTC students with a valid student ID.</p>
+    </div>
+    <p class="fine" style="grid-column:1/-1;justify-self:center;text-align:center">Precios antes de impuesto (9.2%). / Prices are pre-tax (9.2% tax).</p>
+  </section>
+
+  <button class="arrow side" id="prev" aria-label="Anterior">‹</button>
+  <button class="arrow side r" id="next" aria-label="Siguiente">›</button>
+  <div class="navbar" id="navbar" style="position:absolute;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));z-index:15">
+    <div class="thumbs" id="thumbs"></div>
+    <p class="cue" id="cue">Desliza para explorar · Swipe to explore</p>
+  </div>
+</div>
+
+
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <div class="sheet-top">
+        <h3 id="sheet-title"></h3>
+        <button class="sheet-close" id="sheet-close" type="button">Cerrar</button>
+      </div>
+      <ul id="sheet-list"></ul>
+    </div>
+  </div>
+
+<script src="assets/js/gsap.min.js"></script>
+<script>
+// Prices and names: /home/box/shared/la-michoacana/PRICE-LIST.md (Nov 28, 2026, live Square + TV, confirmed by Brian). Do not edit without updating that file.
+const I = n => `assets/img/ing/${n}.webp`;
+
+// Official flavor lists copied verbatim from PRICE-LIST.md (Nov 28, 2026).
+const SABORES_AGUA = ['Limón','Coco de Agua','Piña','Kiwi','Michelada (non-alcoholic)','Mango con Chamoy y Chile','Fresa de Agua','Grosella','Jamaica','Tamarindo','Sandía','Melón','Mango','Guanábana','Guayaba','Nanche','Tequila (imitación, non-alcoholic)','Pepino con Limón y Tajín','Maracuyá'];
+const SABORES_LECHE = ['Chocolate Abuelita','Mazapán','Vainilla','Ate de Membrillo','Pistacho','Aguacate','Yogurt y Fruta','Plátano','Oreo','Cookie Monster','Chicle','Gansito','Fruta Seca','Ferrero','Chongos Zamoranos','Nuez','Ciruela Pasa','Cajeta','Café','Rompope (non-alcoholic)','Coco de Leche','Fresas con Crema','Menta y Chocolate','Fresa de Leche'];
+const SABORES_HELADO = ['Vainilla','Chocolate','Fresa de Leche','Fresas con Crema','Oreo','Cookie Monster','Nuez','Mango','Chamango','Limón','Pistacho','Rocky Road','Gansito','Mazapán','Coco','Café Cappuccino','Chocolate Abuelita','Chicle Azul','Chicle Rosa','Ferrero','Cajeta','Fruity Pebbles','Horchata Arroz con Leche','Queso','Mamey','Chongos Zamoranos','Sandía','Pepino con Chile','Tamarindo','Piña con Chile','Fresa de Agua','Guayaba','Nanche','Pepino tajín y limón'];
+
+const SLIDES = [
+ {type:'intro', color:'#FDF3E9', dark:true},
+ {id:'agua', nav:'Paletas', color:'#188375', word:'AGUA', num:'01 / Paleta de Agua', name:'Paleta de Agua', en:'Fruit Ice Pops',
+  desc:'Diecinueve sabores de fruta, un solo precio. / Nineteen fruit flavors, one price.',
+  tags:['19 sabores','Limón','Mango con Chamoy y Chile','Fresa de Agua','Sandía'],
+  img:'assets/img/agua.webp', alt:'Paleta de agua de limón, foto real de la tienda', cap:'Paleta de limón',
+  sizes:[{l:'Paleta de Agua',p:'$4.50'},{l:'Mini Paleta',p:'$2.99'}],
+  note:'Todos los sabores, mismo precio. / Every flavor, same price.',
+  ptitle:'Elige un sabor · mismo precio',
+  flavors:SABORES_AGUA,
+  sabores:{n:19, title:'Los 19 sabores de Paleta de Agua', items:SABORES_AGUA},
+  ings:['lime','strawberry-half','mango','pineapple']},
+ {id:'leche', nav:'Paletas', color:'#6B2A18', word:'LECHE', num:'02 / Paleta de Leche', name:'Paleta de Leche', en:'Milk Popsicles',
+  desc:'Veinticuatro sabores de leche, un solo precio. / Twenty-four milk flavors, one price.',
+  tags:['24 sabores','Chocolate Abuelita','Mazapán','Cajeta','Oreo'],
+  img:'assets/img/leche.webp', alt:'Paleta de leche de fresa, foto real de la tienda', cap:'Paleta de fresa de leche',
+  sizes:[{l:'Paleta de Leche',p:'$4.75'},{l:'Mini Paleta',p:'$2.99'}],
+  note:'Todos los sabores, mismo precio. / Every flavor, same price.',
+  ptitle:'Elige un sabor · mismo precio',
+  flavors:SABORES_LECHE,
+  sabores:{n:24, title:'Los 24 sabores de Paleta de Leche', items:SABORES_LECHE},
+  ings:['strawberry','strawberry-half','cream','strawberry-half']},
+ {id:'helados', nav:'Helados', color:'#1C5136', word:'HELADO', num:'03 / Helados', name:'Helados', en:'Ice cream scoops',
+  desc:'Una, dos o tres bolas. Treinta y cuatro sabores, sin cargo extra. / One, two, or three scoops. Thirty-four flavors, no extra charge.',
+  tags:['Cono waffle +$1.50','Toppings +$0.50 c/u','34 sabores'],
+  img:'assets/img/helado.webp', alt:'Helado de fresa en cono waffle', cap:'Helado de fresa en cono waffle',
+  sizes:[{l:'1 bola',p:'$3.50'},{l:'2 bolas',p:'$4.50'},{l:'3 bolas',p:'$5.50'}],
+  note:'1 bola $3.50 · 2 bolas $4.50 · 3 bolas $5.50. Cono waffle +$1.50.',
+  ptitle:'Toppings · +$0.50 cada uno',
+  flavors:['Chispas de Colores','Gomitas','Tamarindo','Galleta Triturada','Chispas de Chocolate','Coco','Granola'], flavorsInfo:true,
+  sabores:{n:34, title:'Los 34 sabores de helado', items:SABORES_HELADO},
+  ings:['waffle','strawberry','strawberry-half','waffle']},
+ {id:'fresas', nav:'Fresas', color:'#DC1352', word:'FRESAS', num:'04 / Fresas con Crema', name:'Fresas con Crema', en:'Strawberries & Cream',
+  desc:'Fresas frescas, crema, granola, coco y crema batida, en un solo vaso. / Fresh strawberries, cream, granola, coconut, and whipped cream, all in one cup.',
+  tags:['Fresas','Crema','Granola','Coco','Crema batida'],
+  img:'assets/img/fresas.webp', alt:'Fresas con crema en vaso, foto real de la tienda', cap:'Fresas con Crema',
+  sizes:[{l:'Fresas con Crema',p:'$11.99',d:'Fresas frescas, crema, granola, coco y crema batida, en un solo vaso. / Fresh strawberries, cream, granola, coconut, and whipped cream, all in one cup.'},
+         {l:'Fresas Especial',p:'$13.99',d:'Con crema, helado y toppings. / With cream, ice cream, and toppings.'},
+         {l:'Fresas con Dubai',p:'$13.99',d:'Con pistacho, Nutella y kataifi. / With pistachio, Nutella, and kataifi.'}],
+  note:'', ptitle:'Elige tu vaso', ings:['strawberry','strawberry-half','cream','strawberry']},
+ {id:'aguas', nav:'Aguas', color:'#0A5560', word:'AGUAS', num:'05 / Aguas Frescas', name:'Aguas Frescas', en:'Fresh aguas',
+  desc:'Seis sabores, sin cargo extra. / Six flavors, no extra charge.',
+  tags:['Horchata','Jamaica','Tamarindo','Piña'],
+  img:'assets/img/aguas.webp', alt:'Agua fresca de jamaica, imagen ilustrativa', cap:'Imagen ilustrativa',
+  sizes:[{l:'Chica 16 oz',p:'$5.99'},{l:'Grande 24 oz',p:'$6.99'}],
+  note:'',
+  ptitle:'Elige tu agua · mismo precio',
+  flavors:['Horchata','Jamaica','Tamarindo','Piña','Pepino con Limón y Chía','Fresa'],
+  extra:{t:'Michelagua Barrilito · $12.99', d:'Vaso barrilito con chamoy, Tajín, tamarindo y un topping; tú eliges el sabor de agua. / Barrilito cup with chamoy, Tajín, tamarind, and one topping; you pick the agua flavor.'},
+  ings:['jamaica','cinnamon','pineapple','cucumber']},
+ {id:'mangonada', nav:'Mangonada', color:'#C45016', word:'MANGO', num:'06 / Mangonada', name:'Mangonada', en:'Clásica o Especial',
+  desc:'Clásica en vaso. Especial en vaso barrilito de 16 oz. / Classic in a cup. Special in a 16 oz barrilito cup.',
+  tags:['Vaso','Vaso barrilito 16 oz'],
+  img:'assets/img/mangonada.webp', alt:'Mangonada Especial en vaso barrilito, foto real de la tienda', cap:'Mangonada Especial',
+  defaultSize:1,
+  sizes:[{l:'Mangonada Clásica',p:'$11.99',d:'Clásica en vaso. / Classic, in a cup.'},{l:'Mangonada Especial',p:'$13.99',d:'Especial en vaso barrilito de 16 oz. / Special, in a 16 oz barrilito cup.'}],
+  note:'', ptitle:'Elige tu vaso', ings:['mango','mango','mango','mango']},
+ {id:'antojitos', nav:'Antojitos', color:'#A56724', word:'ELOTE', num:'07 / Antojitos', name:'Antojitos', en:'Street corn, tostilocos, and more',
+  desc:'Elote, esquites, tostilocos y más. / Street corn, esquites, tostilocos, and more.',
+  tags:['Extras +$0.50 c/u'],
+  img:'assets/img/antojitos.webp', alt:'Tostiesquite, foto real de la tienda', cap:'Tostiesquite', wide:true,
+  sizes:[{l:'Tostiesquite',p:'$10.99',full:'Tostiesquite / Esquites with Tostitos',d:'Elote, Tostitos, mayonesa, queso cotija y Valentina. Hot Cheetos si quieres, sin costo extra. / Corn, Tostitos, mayo, cotija, and Valentina. Hot Cheetos at no extra charge.'},
+         {l:'Esquites',p:'$6.99',full:'Esquites / Street Corn'},
+         {l:'Elote Preparado',p:'$6.99',full:'Elote Preparado / Prepared Corn (con toppings)'},
+         {l:'Tostiloco',p:'$10.99',full:'Tostiloco / Loaded Tostitos (El Tostiloko)'},
+         {l:'Takislocos',p:'$10.99',full:'Takislocos / Loaded Takis'},
+         {l:'Chicharrones Preparados',p:'$11.99',full:'Chicharrones Preparados / Prepared Chicharrones'}],
+  note:'Extras (elote, queso, chamoy, Tajín) +$0.50 c/u.', ptitle:'Elige tu antojito',
+  group2:{t:'Biónicos y Frutas', items:[
+    {l:'Biónico',p:'$10.99',full:'Biónico / Fruit Cup with Cream'},
+    {l:'Tostilocos de Fruta',p:'$10.99',full:'Tostilocos de Fruta / Fruit Tostilocos'},
+    {l:'Fruta Preparada',p:'$10.99',full:'Fruta Preparada / Prepared Fruit'},
+    {l:'Vaso de Fruta',p:'$10.99',full:'Vaso de Fruta / Fruit Cup (con chamoy y chile)'}
+  ]},
+  ings:['corn','corn','corn','corn']}
+];
+
+// Hidden unless ?sweets=1. Real photos already cut; prices from PRICE-LIST.md.
+const SHOW_SWEETS = new URLSearchParams(location.search).get('sweets') === '1';
+const SWEETS = [
+ {id:'crepas', nav:'Crepas', color:'#AB1933', word:'CREPA', num:'08 / Crepas', name:'Crepas', en:'Crepes',
+  desc:'Crepa Clásica, de Fresa, Dubai, de Plátano, o con Todo. / Classic, strawberry, Dubai, banana, or with everything.',
+  tags:[],
+  img:'assets/img/crepa.webp', alt:'Crepa, foto real de la tienda', cap:'Crepa',
+  sizes:[{l:'Crepa Clásica',p:'$9.99',full:'Crepa Clásica / Classic Crepe'},
+         {l:'Crepa de Fresa',p:'$12.99',full:'Crepa de Fresa / Strawberry Crepe'},
+         {l:'Crepa Dubai',p:'$12.99',full:'Crepa Dubai / Dubai Crepe'},
+         {l:'Crepa de Plátano',p:'$12.99',full:'Crepa de Plátano / Banana Crepe'},
+         {l:'Crepa con Todo',p:'$13.99',full:'Crepa con Todo / Crepe with Everything'}],
+  note:'', ptitle:'Elige tu crepa', ings:['strawberry','cream','strawberry-half','waffle']},
+ {id:'hotcakes', nav:'Mini Hotcakes', color:'#8B5A1A', word:'HOTCAKES', num:'09 / Mini Hotcakes', name:'Mini Hotcakes', en:'Mini Pancakes',
+  desc:'Regulares, o especiales con fresa, plátano y Dubai, sin cargo extra. / Regular, or special with strawberry, banana, and Dubai at no extra charge.',
+  tags:[],
+  img:'assets/img/hotcakes.webp', alt:'Mini hotcakes especiales, foto real de la tienda', cap:'Mini Hotcakes Especiales',
+  defaultSize:1,
+  sizes:[{l:'Mini Hotcakes',p:'$9.99',full:'Mini Hotcakes / Mini Pancakes, regulares'},
+         {l:'Mini Hotcakes Especiales',p:'$10.99',full:'Mini Hotcakes Especiales / Special Mini Pancakes (fresa, plátano y Dubai)'}],
+  note:'', ptitle:'Elige tu orden', ings:['strawberry','cream','strawberry-half','waffle']}
+];
+SLIDES.push(...(SHOW_SWEETS ? SWEETS : []), {type:'close', color:'#FDF3E9', dark:true});
+const closeIndex = () => SLIDES.findIndex(s => s.type === 'close');
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, busy = false, floats = [];
+const isDesk = () => innerWidth >= 960;
+function goTo(ref){
+  if(ref === 'close') return go(closeIndex());
+  const n = +ref;
+  if(!Number.isNaN(n)) return go(n);
+}
+
+// thumbs + nav links
+SLIDES.forEach((s,i)=>{
+  if(s.type) return;
+  const b=document.createElement('button'); b.className='thumb'; b.style.setProperty('--c',s.color); b.dataset.go=i;
+  b.setAttribute('aria-label',`${s.num}`); b.innerHTML=`<img src="${s.img}" alt="">`; $('thumbs').appendChild(b);
+});
+{const b=document.createElement('button'); b.className='thumb pin'; b.dataset.go='close'; b.setAttribute('aria-label','Visítanos'); b.textContent='📍'; $('thumbs').appendChild(b);}
+const navItems=[['Paletas',1],['Helados',3],['Fresas',4],['Aguas',5],['Mangonada',6],['Antojitos',7]];
+if(SHOW_SWEETS){ navItems.push(['Crepas', SLIDES.findIndex(s=>s.id==='crepas')],['Mini Hotcakes', SLIDES.findIndex(s=>s.id==='hotcakes')]); }
+navItems.forEach(([t,i])=>{const b=document.createElement('button');b.textContent=t;b.dataset.go=i;$('navlinks').appendChild(b)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){ goTo(g.dataset.go); }});
+$('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeSheet();
+  if($('sheet').hidden===false) return;
+  if(e.key==='ArrowRight')go(cur+1); if(e.key==='ArrowLeft')go(cur-1);
+});
+
+// today's hours
+{const d=new Date().getDay(); document.querySelectorAll('#hours tr').forEach(r=>{if(r.dataset.days.split(',').includes(String(d)))r.classList.add('today')});}
+
+function chipBtn(label, pressed, onClick, info){
+  const b=document.createElement('button'); b.className='chip'+(info?' info':''); b.textContent=label;
+  if(!info){b.setAttribute('aria-pressed',pressed?'true':'false'); b.onclick=onClick;} else b.tabIndex=-1;
+  return b;
+}
+function setPrice(s, k){
+  const z=s.sizes[k]; $('price').textContent=z.p; $('plabel').textContent=z.full || z.l;
+  if(z.d) $('desc').textContent=z.d; else if(z.full && z.full!==z.l) $('desc').textContent=z.full; else $('desc').textContent=s.desc;
+}
+function openSheet(sb){
+  $('sheet-title').textContent=sb.title;
+  $('sheet-list').innerHTML=sb.items.map(n=>`<li>${n}</li>`).join('');
+  $('sheet').hidden=false;
+}
+function closeSheet(){ $('sheet').hidden=true; }
+$('sheet-close').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) closeSheet(); });
+$('flavbtn').onclick=()=>{ const s=SLIDES[cur]; if(s && s.sabores) openSheet(s.sabores); };
+
+function fillHero(s){
+  $('word').textContent=s.word; $('num').textContent=s.num; $('name').textContent=s.name; $('en').textContent=s.en;
+  $('desc').textContent=s.desc; $('note').textContent=s.note||'';
+  $('tags').innerHTML=s.tags.map(t=>`<span>${t}</span>`).join('');
+  $('pimg').src=s.img; $('pimg').alt=s.alt; $('pimg').style.maxWidth=s.wide?'100%':'';
+  $('pcap').hidden=!s.cap; $('pcap').textContent=s.cap||'';
+  const c=$('chips'); c.innerHTML=''; const c2=$('chips2'); c2.innerHTML=''; c2.hidden=true; $('ptitle2').hidden=true;
+  const def = s.defaultSize || 0;
+  const sizeBtns=[];
+  s.sizes.forEach((z,k)=>{const b=chipBtn(`${z.l} ${z.p}`, k===def, ()=>{sizeBtns.forEach(x=>x.setAttribute('aria-pressed','false')); if(s.group2){ [...c2.children].forEach(x=>x.setAttribute('aria-pressed','false')); } b.setAttribute('aria-pressed','true');setPrice(s,k);}); sizeBtns.push(b);});
+  setPrice(s, def);
+  if(s.flavors){
+    $('ptitle').textContent='Tamaño · Size'; sizeBtns.forEach(b=>c.appendChild(b));
+    $('ptitle2').hidden=false; c2.hidden=false; $('ptitle2').textContent=s.ptitle;
+    const fb=[]; s.flavors.forEach((f,k)=>{const b=chipBtn(f,!s.flavorsInfo&&k===0,()=>{fb.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');},s.flavorsInfo); fb.push(b); c2.appendChild(b);});
+    if(s.extra){const b=chipBtn(s.extra.t,false,null,true); b.title=s.extra.d; c2.appendChild(b);}
+  } else {
+    $('ptitle').textContent=s.ptitle; sizeBtns.forEach(b=>c.appendChild(b));
+    if(s.group2){ $('ptitle2').hidden=false; c2.hidden=false; $('ptitle2').textContent=s.group2.t;
+      s.group2.items.forEach(z=>{const b=chipBtn(`${z.l} ${z.p}`,false,()=>{[...c.children,...c2.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('price').textContent=z.p;$('plabel').textContent=z.full||z.l;$('desc').textContent=z.full||z.l;}); c2.appendChild(b);});
+    }
+  }
+  const fb=$('flavbtn');
+  if(s.sabores){ fb.hidden=false; fb.textContent='Ver los '+s.sabores.n+' sabores'; }
+  else fb.hidden=true;
+  document.querySelectorAll('.thumb').forEach(t=>t.setAttribute('aria-current', String(t.dataset.go)===String(SLIDES.indexOf(s))?'true':'false'));
+}
+// Ingredient spots stay in the corners so they sit beside, not over, the product.
+const SPOTS_M=[[0,0],[82,0],[0,76],[82,76]];
+const SPOTS_D=[[1,2],[84,3],[0,42],[86,40],[4,78],[84,76]];
+function buildIngs(s, dir){
+  floats.forEach(t=>t.kill()); floats=[];
+  const box=$('ings'); const old=[...box.children];
+  if(old.length){ gsap.to(old,{x:()=> (Math.random()*.6+.7)*-dir*innerWidth*.6, y:()=>-80-Math.random()*160, rotation:()=>Math.random()*120-60, opacity:0, duration:reduce?0:.55, stagger:.05, ease:'power2.in', onComplete:()=>old.forEach(o=>o.remove())}); }
+  if(!s.ings) return;
+  const desk=isDesk();
+  const spots=desk?SPOTS_D:SPOTS_M;
+  const sz=desk?[88,120]:[46,56];
+  const list=s.ings.slice(0, spots.length);
+  list.forEach((n,k)=>{
+    const [px,py]=spots[k];
+    const im=document.createElement('img'); im.className='ing'; im.src=I(n); im.alt='';
+    im.style.left=px+'%'; im.style.top=py+'%'; im.style.setProperty('--s',(sz[0]+Math.random()*(sz[1]-sz[0]))+'px');
+    box.appendChild(im);
+    if(reduce){return;}
+    gsap.fromTo(im,{x:dir*innerWidth*.7,y:(Math.random()-.5)*200,rotation:dir*90,opacity:0},{x:0,y:0,rotation:Math.random()*24-12,opacity:1,duration:.75,delay:.25+k*.05,ease:'power3.out',onComplete:()=>{
+      floats.push(gsap.to(im,{y:'+=' + (6+Math.random()*6),rotation:'+=' + (Math.random()*6-3),duration:2.5+Math.random()*1.5,yoyo:true,repeat:-1,ease:'sine.inOut'}));
+    }});
+  });
+}
+
+function setTheme(s){
+  document.documentElement.style.setProperty('--accent',s.color);
+  document.querySelector('meta[name=theme-color]').content=s.color;
+  const dark=!!s.dark; document.querySelectorAll('.arrow,.cue,.navlinks,header .navlinks button').forEach(e=>e.style.color=dark?'#220B06':'#fff');
+  document.querySelectorAll('.arrow').forEach(e=>e.style.background=dark?'rgba(34,11,6,.08)':'rgba(255,255,255,.26)');
+  $('cue').textContent = s.type==='close' ? 'Última tarjeta · Last card' : 'Desliza para explorar · Swipe to explore';
+  document.querySelectorAll('.navlinks button').forEach(b=>b.setAttribute('aria-current', s.nav && b.textContent===s.nav ? 'true':'false'));
+}
+function show(el,on){el.style.visibility=on?'visible':'hidden'; el.style.pointerEvents=on?'auto':'none';}
+
+function go(n){
+  if(busy) return; n=Math.max(0,Math.min(SLIDES.length-1,n)); if(n===cur && cur!==0 && init) return;
+  const dir = n>=cur?1:-1, from=SLIDES[cur], to=SLIDES[n]; busy=true;
+  const D = reduce?0.01:1;
+  // background wipe
+  const bgN=$('bgNext'); bgN.style.background=to.color;
+  gsap.fromTo(bgN,{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0%)',duration:.8*D,ease:'power2.inOut',onComplete:()=>{$('bg').style.background=to.color; gsap.set(bgN,{clipPath:'inset(0 0 0 100%)'}); busy=false;}});
+  setTheme(to);
+  const hero=$('hero'), intro=$('intro'), close=$('close');
+  const outCards=[intro,close].filter(c=>c.style.visibility==='visible');
+  outCards.forEach(c=>gsap.to(c,{opacity:0,x:-dir*60,duration:.35*D,onComplete:()=>show(c,false)}));
+  if(to.type){
+    const card = to.type==='intro'?intro:close;
+    if(!from.type){ gsap.to(['#word','#prod','#copy','#panel'],{opacity:0,x:-dir*60,duration:.35*D,onComplete:()=>show(hero,false)}); buildIngs({ings:[]},dir); }
+    show(card,true); gsap.fromTo(card,{opacity:0,x:dir*60},{opacity:1,x:0,duration:.6*D,delay:.25*D,ease:'power3.out'});
+    if(card===close) close.scrollTop=0;
+  } else {
+    const wasHero=!from.type && hero.style.visibility==='visible';
+    if(wasHero){
+      gsap.to(['#word','#prod'],{xPercent:-dir*60,opacity:0,duration:.45*D,ease:'power2.in'});
+      gsap.to(['#copy','#panel'],{opacity:0,duration:.25*D});
+      gsap.delayedCall(.45*D,()=>{fillHero(to); enter();});
+    } else { fillHero(to); show(hero,true); gsap.set(['#copy','#panel','#word','#prod'],{opacity:0,x:0}); enter(); }
+    buildIngs(to,dir);
+    function enter(){
+      gsap.fromTo(['#word','#prod'],{xPercent:dir*60,opacity:0,scale:.96},{xPercent:0,opacity:1,scale:1,duration:.5*D,ease:'power3.out'});
+      gsap.fromTo(['#copy','#panel'],{opacity:0,y:8},{opacity:1,y:0,duration:.4*D,delay:.05*D});
+      $('chips').scrollLeft=0; $('chips2').scrollLeft=0;
+    }
+  }
+  cur=n; init=true; closeSheet();
+  const curRef = to.type==='close' ? 'close' : String(n);
+  document.querySelectorAll('.thumb').forEach(t=>t.setAttribute('aria-current', String(t.dataset.go)===curRef?'true':'false'));
+  history.replaceState(null,'',n===0?location.pathname:'#'+(to.id||to.type));
+}
+let init=false;
+// swipe / drag: mouse & pen via pointer events, touch via touch events
+{const app=$('app'); const TH=50;
+ const ok=(dx,dy)=>Math.abs(dx)>TH && Math.abs(dx)>Math.abs(dy)*1.2;
+ const blocked=t=>!!t.closest('.chips,a,button');
+ let px=0,py=0,pdown=false;
+ app.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||blocked(e.target))return; pdown=true; px=e.clientX; py=e.clientY;});
+ addEventListener('pointerup',e=>{if(!pdown||e.pointerType==='touch')return; pdown=false; const dx=e.clientX-px,dy=e.clientY-py; if(ok(dx,dy)) go(cur+(dx<0?1:-1));});
+ let tx=0,ty=0,tOn=false;
+ app.addEventListener('touchstart',e=>{tOn=!e.target.closest('.chips,.sheet') && $('sheet').hidden; const t=e.touches[0]; tx=t.clientX; ty=t.clientY;},{passive:true});
+ app.addEventListener('touchend',e=>{if(!tOn)return; tOn=false; const t=e.changedTouches[0]; const dx=t.clientX-tx,dy=t.clientY-ty; if(ok(dx,dy)) go(cur+(dx<0?1:-1));},{passive:true});
+}
+// start
+gsap.set(['#intro','#close','#hero'],{visibility:'hidden'});
+const start = Math.max(0, SLIDES.findIndex(s=>('#'+(s.id||s.type))===location.hash));
+$('bg').style.background=SLIDES[start].color; cur=start===0?0:start-1; go(start); if(start===0){cur=0;}
+</script>
+</body>
+</html>
