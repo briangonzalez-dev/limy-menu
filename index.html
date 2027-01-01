@@ -94,6 +94,14 @@ header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-item
 .hours td:last-child{text-align:right;font-family:"Fira XC";font-weight:700;font-size:20px;color:var(--teal)}
 .hours tr.today td{color:var(--rosa)}
 .hours tr.today td:last-child{color:var(--rosa)}
+.newh{font-weight:700;font-size:16px;margin-top:12px;text-align:left}
+.newlist{list-style:none;margin-top:6px;text-align:left}
+.newlist li{padding:8px 0;border-bottom:1px solid rgba(34,11,6,.1)}
+.newlist li:last-child{border-bottom:0;padding-bottom:0}
+.newrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.newname{font-weight:700;font-size:18px}
+.newtag{background:rgba(220,19,82,.12);color:var(--rosa);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px}
+.newmeta{display:block;opacity:.75;font-size:14px;margin-top:2px;line-height:1.3}
 .box .igl{font-family:"Fira XC";font-weight:900;font-size:26px;color:var(--rosa);text-decoration:none}
 .fine{font-size:13px;opacity:.7;margin-top:10px;max-width:460px}
 
@@ -213,8 +221,39 @@ header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-item
       <p class="k" style="color:var(--rosa)">Horario · Hours</p>
       <table class="hours" id="hours">
         <tr data-days="0,1,2,3,4"><td>Domingo a jueves<small>Sunday–Thursday</small></td><td>11 AM–9 PM</td></tr>
-        <tr data-days="5,6"><td>Viernes y sábado<small>Friday–Saturday</small></td><td>10 AM–10 PM</td></tr>
+        <tr data-days="5,6"><td>Viernes y sábado<small>Friday–Saturday</small></td><td>11 AM–10 PM</td></tr>
       </table>
+    </div>
+    <div class="box">
+      <p class="k">Novedades · New items</p>
+      <p class="newh">Fines de semana / Weekends</p>
+      <ul class="newlist">
+        <li>
+          <div class="newrow"><span class="newname">Tamales</span><span class="newtag">Nuevo</span></div>
+          <small class="newmeta">32 oz, $14.99. Disponible los fines de semana / Available on weekends</small>
+        </li>
+        <li>
+          <div class="newrow"><span class="newname">Menudo</span><span class="newtag">Nuevo</span></div>
+          <small class="newmeta">32 oz, $14.99. Disponible los fines de semana / Available on weekends</small>
+        </li>
+        <li>
+          <div class="newrow"><span class="newname">Pozole Rojo</span><span class="newtag">Nuevo</span></div>
+          <small class="newmeta">32 oz, $14.99. Disponible los fines de semana / Available on weekends</small>
+        </li>
+      </ul>
+      <p class="newh">Próximamente / Coming soon</p>
+      <ul class="newlist">
+        <li>
+          <div class="newrow"><span class="newname">Enchiladas</span><span class="newtag">Próximamente</span></div>
+        </li>
+        <li>
+          <div class="newrow"><span class="newname">Taquitos Dorados y Flautas</span><span class="newtag">Próximamente</span></div>
+          <small class="newmeta">Golden taquitos and flautas</small>
+        </li>
+        <li>
+          <div class="newrow"><span class="newname">Gorditas</span><span class="newtag">Próximamente</span></div>
+        </li>
+      </ul>
     </div>
     <div class="box">
       <p class="k">Síguenos · Follow us</p>
